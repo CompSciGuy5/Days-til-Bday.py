@@ -1,0 +1,14 @@
+name = input("What is your name? ")
+birth_month = int(input("What month were you born (1–12)? "))
+birth_day = int(input("What day were you born? "))
+
+import datetime
+today = datetime.date.today()
+birthday = datetime.date(today.year, birth_month, birth_day)
+
+if birthday < today:
+    birthday = datetime.date(today.year + 1, birth_month, birth_day)
+
+days_until = (birthday - today).days
+
+print("Hello,", name + "! There are", days_until, "days until your next birthday.")
